@@ -1,5 +1,7 @@
 # RL78_F24_ISP_Boot_loader_I2C_app
 
+[繁體中文](README.zh-TW.md) | [English](README.md)
+
 I2C ISP application for R7F124FPJ5xFB. Sources, configuration and build helpers are included in this project.
 
 ## Board and interface
@@ -33,9 +35,10 @@ An App-only build does not rebuild Boot. Boot and App are separately linked and 
 
 ## Smart Configurator
 
-Open this project's same-name `.scfg` from the CS+ Smart Configurator node.
-After editing, use **Generate Code**, then **Rebuild** or the PowerShell command
-below. Xmodem uses UART peripherals; UART0 remains the independent text Log.
+- Open this project's same-name `.scfg` from the CS+ Smart Configurator node.
+- After editing, use **Generate Code**, then **Rebuild** in CS+.
+- The command-line build below is optional.
+- I2C updates use IICA0. UART0 carries diagnostic text only.
 
 Pre-build checks the MCU, pins, clocks, serial contract and actual generated
 registers, then creates this project's `sc_peripheral_config.generated.h` for
@@ -127,11 +130,9 @@ Only the sources registered in this project's CS+ configuration are linked.
 Generated main/vector implementations must not become a second active entry.
 Retain the `custom_func.c` callbacks and the selected startup adapter after code generation.
 
-Boot and App each carry a local contract. Keep their MCU, Flash layout, image format,
-IRQ ABI, handoff and communication settings compatible when installing a pair.
-App releases are edited in `app_image_config.h` and `app_irq_handlers.h` in the App project.
-Rebuild the selected App to regenerate its metadata, vector table, update BIN and timing BINs.
-The App build does not read or rewrite a Boot checkout.
+- Boot and App each carry local contracts. Keep MCU, Flash layout, image format, IRQ ABI, handoff and communication settings compatible when installing a pair.
+- Edit App releases in `app_image_config.h` and `app_irq_handlers.h` in the App project. Rebuild the selected App to regenerate metadata, vectors, update BIN and timing BINs.
+- An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
 
 ## UART0 local console
 
