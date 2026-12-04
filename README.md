@@ -52,11 +52,17 @@ Configuration steps and the seven-bit I2C / SVA conversion are in the
 
 ## Build and files
 
+Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 Run in this project root using installed CS+/CC-RL and Windows PowerShell:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 Use `-Compiler <CubeSuite+.exe>` for a different installed CS+ path. Firmware authoring/build requires no Python or JSON editor. Generated INC/identity files are outputs, not inputs. App/Transfer wrappers build only themselves.
 
@@ -153,3 +159,10 @@ The project-local `github_push.bat -DryRun` previews this repository's source an
 exact delivery. `github_push.bat` retains current-version board acceptance and
 PUSH confirmation; it does not build, program a board, or create a repository.
 Compiler outputs, IDE user settings, raw logs and engineering records stay local.
+
+## Role and startup flow
+
+- Role: App.
+- [F24 / I2C Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f24-i2c).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.

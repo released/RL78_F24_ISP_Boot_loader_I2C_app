@@ -51,11 +51,17 @@ R7F124FPJ5xFB 的 I2C ISP App。工程包含自己的來源碼、設定與建置
 
 ## 建置與檔案
 
+以 CS+ 與 CC-RL 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
+
+<details><summary>選用命令列建置</summary>
+
 可直接使用已安裝的 CS+／CC-RL 建置。以下為在工程根目錄透過 Windows PowerShell 執行的替代入口：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 - 不同 CS+ 安裝路徑可使用 `-Compiler <CubeSuite+.exe>`。韌體編寫與建置不需要 Python 或 JSON editor。
 - 產生的 INC／identity 檔案為輸出，不作為設定輸入。App／Transfer wrapper 只建置各自工程。
@@ -150,3 +156,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 - 工程本地 `github_push.bat -DryRun` 預覽此 repository 的 source 與精確交付檔。
 - `github_push.bat` 保留目前版本的實板 acceptance 與 PUSH 確認，不建置、不燒錄，也不建立 repository。
 - Compiler outputs、IDE user settings、raw logs 與工程紀錄留在本地。
+
+## 角色與啟動流程
+
+- 角色：App。
+- [F24／I2C Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f24-i2c)。
+- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。
+- Boot 與 App 維持配對的映像及 IRQ 契約。
