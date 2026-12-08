@@ -37,7 +37,6 @@ An App-only build does not rebuild Boot. Boot and App are separately linked and 
 
 - Open this project's same-name `.scfg` from the CS+ Smart Configurator node.
 - After editing, use **Generate Code**, then **Rebuild** in CS+.
-- The command-line build below is optional.
 - I2C updates use IICA0. UART0 carries diagnostic text only.
 
 Pre-build checks the MCU, pins, clocks, serial contract and actual generated
@@ -54,17 +53,8 @@ Configuration steps and the seven-bit I2C / SVA conversion are in the
 
 Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
 
-<details><summary>Optional command-line build</summary>
-
-Run in this project root using installed CS+/CC-RL and Windows PowerShell:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-</details>
-
-Use `-Compiler <CubeSuite+.exe>` for a different installed CS+ path. Firmware authoring/build requires no Python or JSON editor. Generated INC/identity files are outputs, not inputs. App/Transfer wrappers build only themselves.
+- Generated INC/identity files are outputs, not inputs.
+- Each App or Transfer project builds independently in CS+.
 
 | File under DefaultBuild | Use |
 | --- | --- |
@@ -111,14 +101,10 @@ Code Generator or Smart Configurator, then rebuild to validate the image and vec
 
 ## Project layout and standalone build
 
-This project includes its own source files, configuration headers and build tools.
-A sibling Boot, App or Transfer checkout is not required to compile it.
-Keep the project directory name aligned with its `.mtpj` filename; remove a ZIP download suffix when necessary.
-Build with CS+ Rebuild, or run the local PowerShell entry:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- This project includes its own source files, configuration headers and build tools.
+- A sibling Boot, App or Transfer checkout is not required to compile it.
+- Keep the project directory name aligned with its `.mtpj` filename; remove a ZIP download suffix when necessary.
+- Open the project in CS+, select `DefaultBuild`, then **Build / Rebuild**. Existing project hooks run automatically.
 
 | Location | Responsibility |
 | --- | --- |

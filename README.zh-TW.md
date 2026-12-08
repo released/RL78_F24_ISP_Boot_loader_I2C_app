@@ -40,7 +40,6 @@ R7F124FPJ5xFB 的 I2C ISP App。工程包含自己的來源碼、設定與建置
 
 - 從 CS+ Smart Configurator 節點開啟此工程的同名 `.scfg`。
 - 修改後執行 **Generate Code**，再於 CS+ 執行 **Rebuild**。
-- 下列命令列建置為選用入口。
 - I2C 更新使用 IICA0。UART0 僅傳送診斷 Log。
 
 - Pre-build 檢查 MCU、腳位、時脈、serial contract 與實際產生的暫存器值。
@@ -53,18 +52,8 @@ R7F124FPJ5xFB 的 I2C ISP App。工程包含自己的來源碼、設定與建置
 
 以 CS+ 與 CC-RL 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
 
-<details><summary>選用命令列建置</summary>
-
-可直接使用已安裝的 CS+／CC-RL 建置。以下為在工程根目錄透過 Windows PowerShell 執行的替代入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-</details>
-
-- 不同 CS+ 安裝路徑可使用 `-Compiler <CubeSuite+.exe>`。韌體編寫與建置不需要 Python 或 JSON editor。
-- 產生的 INC／identity 檔案為輸出，不作為設定輸入。App／Transfer wrapper 只建置各自工程。
+- 產生的 INC／identity 檔案為輸出，不作為設定輸入。
+- App 與 Transfer 各自在 CS+ 獨立建置。
 
 | DefaultBuild 內的檔案 | 用途 |
 | --- | --- |
@@ -112,11 +101,10 @@ App HEX／合併工程映像不是 Tool 使用的更新 BIN。
 
 ## 專案配置與獨立建置
 
-此專案包含自己的來源碼、設定 header 與建置工具，不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。可在 CS+ 執行 Rebuild，或使用以下本地 PowerShell 入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- 此專案包含自己的來源碼、設定 header 與建置工具。
+- 不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。
+- 資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。
+- 在 CS+ 開啟工程，選擇 `DefaultBuild`，再執行 **Build / Rebuild**。既有工程 hooks 會自動執行。
 
 | 位置 | 責任 |
 | --- | --- |
